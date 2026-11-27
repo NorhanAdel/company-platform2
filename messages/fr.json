@@ -1,0 +1,350 @@
+{
+  "nav": {
+    "logo": "Groupe",
+    "logoHighlight": "Dhaheri",
+    "home": "Accueil",
+    "aboutGroup": "À propos du groupe",
+    "aboutChairman": "À propos du président",
+    "branches": "Nos filiales",
+    "mediaCenter": "Centre média",
+    "careers": "Carrières",
+    "contact": "Contact",
+    "dashboard": "Tableau de bord",
+    "langArabic": "Arabe",
+    "langEnglish": "Anglais",
+    "langFrench": "Français",
+    "langRussian": "Russe",
+    "langChinese": "Chinois"
+  },
+
+  "branches": {
+    "markets": "Succursale marchés et restaurants",
+    "food": "Succursale alimentation et restauration",
+    "kitchens": "Wajar Gulf équipement de cuisine",
+    "contracting": "Succursale de construction générale",
+    "security": "Services de sécurité Al-Qaqaa",
+    "trading": "Succursale commerce et agences",
+    "uae": "Succursale Émirats",
+    "military": "Équipements militaires et de sécurité"
+  },
+
+  "media": {
+    "articles": "Articles",
+    "news": "Actualités",
+    "reports": "Rapports"
+  },
+
+  "hero": {
+    "welcome": "Bienvenue chez",
+    "company": "Sociétés Al Dhaheri",
+    "description": "L'une des entreprises leaders en Arabie Saoudite et dans la région du Golfe. Fondée en 1983 comme branche de construction, elle est devenue un groupe intégré comprenant dix filiales diversifiées.",
+    "cta": "Découvrir plus"
+  },
+
+  "topbar": {
+    "marquee": "Al Dhaheri Group is a prime example of business success",
+    "hours": "Sunday – Thursday | 9:00 AM – 6:00 PM",
+    "phoneNumber": "+966112320242",
+    "phoneNumberDisplay": "+966 11 232 0242"
+  },
+
+  "aboutUs": {
+    "title": "En savoir plus sur nous",
+    "fixedText": "Obtenez des conseils pour une meilleure croissance des affaires. Le groupe Al-Dhaheri est l'une des entreprises leaders en Arabie Saoudite et dans le Golfe. Fondée en 1983 en tant que branche de construction, l'entreprise a développé ses activités pour devenir un groupe complet de dix filiales diversifiées dans différents domaines.",
+    "tabs": {
+      "overview": "Aperçu",
+      "founder": "Dr. Mohammed Al-Dhaheri",
+      "vision": "Vision & Mission"
+    },
+    "content": {
+      "overview": "Le groupe Al-Dhaheri est l'une des entreprises leaders en Arabie Saoudite et dans le Golfe. Fondé en 1983 comme branche de construction, il s'est développé pour devenir un groupe complet de dix filiales diverses dans différents secteurs.",
+      "founder": "Le groupe Al-Dhaheri a été fondé en 1983 par le Sheikh Dr. Mohammed Al-Dhaheri, commençant par le secteur de la construction, et étendant ses activités à dix filiales dans divers domaines.",
+      "vision": "Le groupe Al-Dhaheri et ses filiales sont parmi les leaders en Arabie Saoudite et dans le Golfe, couvrant l'hôtellerie, les services, l'exploitation, la construction générale et les agences commerciales."
+    }
+  },
+
+  "performance": {
+    "title": "Nous nous concentrons sur",
+    "highlight": "Une performance excellente",
+    "description": "Ventes en croissance rapide – Services de haute qualité 24/7 – Experts au service de nos clients pour offrir les meilleures performances.",
+    "features": [
+      "Ventes en croissance rapide",
+      "Services de haute qualité 24/7",
+      "Membres experts",
+      "Services de qualité supérieure",
+      "Équipe support 24/7"
+    ],
+    "phoneRaw": "+966112320242",
+    "phoneDisplay": "+966 11 232 0242",
+    "imageAlt": "Bureau de l'entreprise"
+  },
+
+  "branche": {
+    "title": "Nos Succursales",
+    "items": [
+      "Succursale Équipements de Cuisine du Golfe",
+      "Succursale Approvisionnement Alimentaire & Services",
+      "Succursale Marchés Centraux & Restaurants",
+      "Succursale Équipements de Cuisine du Golfe",
+      "Succursale Approvisionnement Alimentaire & Services",
+      "Succursale Marchés Centraux & Restaurants",
+      "Succursale Approvisionnement Alimentaire & Services",
+      "Succursale Marchés Centraux & Restaurants"
+    ],
+    "more": "En savoir plus",
+    "audioNotSupported": "Votre navigateur ne prend pas en charge la lecture audio"
+  },
+
+  "workSteps": {
+    "title": "Core Work Steps",
+    "steps": [
+      {
+        "title": "Planning",
+        "desc": "We define a strategy that fits your needs and goals."
+      },
+      {
+        "title": "Cost Estimation",
+        "desc": "We calculate costs accurately to ensure maximum value within budget."
+      },
+      {
+        "title": "Project Execution",
+        "desc": "We supervise implementation to ensure efficiency and high quality."
+      },
+      {
+        "title": "Achieving Success",
+        "desc": "We ensure successful project completion with full professionalism."
+      }
+    ]
+  },
+
+  "whyChooseUs": {
+    "title": "Why Choose Us? We Are Experts in Business Solutions",
+    "items": [
+      {
+        "title": "Dr. Mohammed bin Saleh Al-Dhaheri",
+        "content": "Sheikh Dr. Mohammed bin Saleh Al-Dhaheri, Founder and Chairman, is one of the prominent economic and social figures in Saudi Arabia and the Gulf. He was among the pioneers who contributed to building the Kingdom’s infrastructure in the 1980s and played a significant role in economic development."
+      },
+      {
+        "title": "Overview",
+        "content": "Al-Dhaheri Group is one of the leading companies in Saudi Arabia and the Gulf region. Established in 1983, it began in the contracting sector and later expanded to include more than 10 branches and companies covering contracting, catering, services, operations, and commercial agencies."
+      },
+      {
+        "title": "Vision & Mission",
+        "content": "We strive to provide integrated business solutions according to the highest quality standards, with professionalism, sustainability, and long-term strategic partnerships that create real value for our clients."
+      }
+    ]
+  },
+
+  "banner": {
+    "title": "Avez-vous besoin de conseils en affaires ?",
+    "contactLink": "Contactez-nous",
+    "button": "Travaillons ensemble"
+  },
+
+  "contact": {
+    "title": "Contactez-nous",
+    "items": [
+      {
+        "title": "Appelez-nous",
+        "value": "+966 11 232 0242"
+      },
+      {
+        "title": "Envoyez-nous un e-mail",
+        "value": "Hala@al-dhahry-group.com"
+      },
+      {
+        "title": "Rendez-nous visite",
+        "value": "Route Al Nahda, Groupe Al-Dhaheri, Al Rabwah, Riyad 12821"
+      }
+    ]
+  },
+
+  "easySteps": {
+    "title": "Votre solution en 3 étapes simples",
+    "subtitle": "Nous sommes là pour vous simplifier la vie. En suivant ces trois étapes simples, nous garantissons un traitement rapide et efficace de vos besoins, sans complications.",
+    "steps": [
+      {
+        "title": "Contact rapide",
+        "desc": "Appelez-nous ou remplissez le formulaire en ligne pour expliquer vos besoins."
+      },
+      {
+        "title": "Analyse et évaluation",
+        "desc": "Nous analysons votre demande et proposons la solution la plus adaptée."
+      },
+      {
+        "title": "Exécution et suivi",
+        "desc": "Nous mettons en œuvre la solution rapidement et assurons un suivi pour garantir votre entière satisfaction."
+      }
+    ]
+  },
+
+  "footer": {
+    "companyName": "Groupe Al-Dhaheri",
+    "about": "L'une des entreprises leaders en Arabie saoudite et dans la région du Golfe.",
+    "branchesTitle": "Nos principales filiales",
+    "branches": [
+      "Marchés centraux et restaurants",
+      "Approvisionnement alimentaire et services de restauration",
+      "Équipements de cuisine Wajar Al Khaleej",
+      "Entreprise générale de construction",
+      "Services de sécurité Al-Qa'qaa"
+    ],
+    "contactTitle": "Contactez-nous",
+    "contact": {
+      "phone": "Appelez-nous",
+      "email": "Email",
+      "address": "Notre adresse",
+      "addressValue": "Route Al Nahda, Groupe Al-Dhaheri, Al Rabwah, Riyad 12821"
+    },
+    "copyright": "Groupe Al-Dhaheri - Copyright 2025. Tous droits réservés."
+  },
+
+  "blog": {
+    "subtitle": "Actualités et Articles",
+    "title": "Derniers Blogs et Actualités",
+    "readMore": "Lire la suite"
+  },
+
+  "About": {
+    "hero": {
+      "title": "À propos du groupe"
+    },
+    "company": {
+      "title": "Groupe Al-Dhaheri",
+      "paragraph1": "Le Groupe Al-Zaheri et ses filiales comptent parmi les entreprises leaders du Royaume d’Arabie Saoudite et de la région du Golfe. Fondé en 1403 H – 1983 par le Cheikh Dr Mohammed bin Saleh Al-Zaheri, le groupe a débuté dans le secteur de la construction avant d’élargir ses activités à (10) branches et sociétés couvrant divers secteurs : publicité, services, exploitation, entreprise générale, agences commerciales, opérations commerciales, équipements militaires et de sécurité publique, marchés commerciaux et restaurants, marketing commercial, secteur de la sécurité et du gardiennage, exploitation aérienne, services pétroliers et plusieurs autres départements.",
+      "paragraph2": "Le groupe a été classé parmi les 100 plus grandes entreprises et institutions économiques du Royaume et du Golfe selon le rapport économique du Conseil de Coopération du Golfe en 2000. Il a de nouveau été sélectionné parmi les 100 plus grandes entreprises économiques du Royaume dans le rapport économique de 2008 publié par le journal spécialisé Al-Eqtisadiah. La politique de l’entreprise en matière d’exécution de projets repose sur la crédibilité, une gestion efficace, une excellente réputation et un esprit de concurrence. Le groupe accorde également une grande importance au développement de ses ressources humaines, à l’esprit d’équipe et à l’adoption des technologies et formations les plus modernes. Le nombre total d’employés dépasse 7 000."
+    },
+    "numbers": {
+      "title": "Le groupe Al-Dhaheri en chiffres",
+      "subtitle": "Le plus grand groupe d’investissement en Arabie Saoudite et dans le Golfe",
+      "items": {
+        "solutions": "Solutions commerciales",
+        "experts": "Experts en solutions",
+        "partners": "Partenaires mondiaux",
+        "years": "Années d'expérience",
+        "employees": "Employés",
+        "activities": "Activités variées"
+      }
+    },
+    "structure": {
+      "title": "Structure organisationnelle"
+    },
+    "why": {
+      "smallTitle": "Pourquoi nous choisir ?",
+      "title": "Nous sommes spécialisés dans",
+      "highlight": "les solutions commerciales"
+    },
+    "accordion": {
+      "founder": {
+        "title": "Mohammed bin Saleh Al-Dhaheri",
+        "content": "Le cheikh Dr Mohammed bin Saleh Al-Dhaheri est le président du conseil d'administration."
+      },
+      "overview": {
+        "title": "Aperçu",
+        "content": "Le groupe Al-Dhaheri opère dans plusieurs secteurs et est l'une des principales entreprises."
+      },
+      "vision": {
+        "title": "Vision et mission",
+        "content": "Vision : Être le premier choix en Arabie Saoudite grâce à des services de haute qualité."
+      }
+    }
+  },
+
+  "Hero": {
+    "home": "Accueil"
+  },
+
+ 
+  "careers": {
+    "heroBadge": "Rejoignez notre équipe",
+    "heroTitle": "Construisez votre avenir avec nous",
+    "heroDescription": "Nous recherchons constamment des talents pour rejoindre notre équipe et contribuer à notre vision.",
+    "cards": {
+      "title": "Faites partie de notre équipe",
+      "description": "Nous croyons que notre succès commence avec des personnes talentueuses et ambitieuses. Si vous recherchez une opportunité de développer vos compétences et de construire une carrière réussie, nous serions ravis de vous connaître.",
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "location": "Emplacement"
+    },
+    "applyTitle": "Postuler à un poste",
+    "form": {
+      "description": "Remplissez les informations suivantes et joignez votre CV pour postuler.",
+      "name": "Nom complet",
+      "namePlaceholder": "Entrez votre nom complet",
+      "phone": "Numéro de téléphone",
+      "phonePlaceholder": "Entrez votre numéro de téléphone",
+      "job": "Poste",
+      "cv": "CV",
+      "cvPlaceholder": "Cliquez pour sélectionner un fichier PDF",
+      "submitting": "Envoi en cours...",
+      "submit": "Envoyer la candidature"
+    },
+    "jobs": {
+      "placeholder": "Sélectionnez un poste",
+      "frontend": "Développeur Frontend",
+      "backend": "Développeur Backend",
+      "fullstack": "Développeur Full Stack",
+      "uiux": "Designer UI/UX",
+      "software": "Ingénieur logiciel"
+    },
+    "errors": {
+      "name": "Veuillez saisir votre nom complet",
+      "phone": "Veuillez saisir votre numéro de téléphone",
+      "job": "Veuillez sélectionner un poste",
+      "cv": "Veuillez joindre votre CV",
+      "cvSize": "La taille du fichier ne doit pas dépasser 5 Mo",
+      "submit": "Une erreur s'est produite lors de l'envoi de votre candidature. Veuillez réessayer."
+    },
+    "success": "Votre candidature a été envoyée avec succès ! Nous vous contacterons bientôt."
+  },
+  "contactPage": {
+    "heroTitle": "Contactez-nous",
+
+    "cards": {
+      "call": "Appelez-nous",
+      "email": "Envoyez-nous un email",
+      "visit": "Rendez-nous visite",
+      "address": "Route Al Nahda – Al Rabwah – Riyad"
+    },
+
+    "sectionTitle": "Besoin d’aide ? Contactons-nous",
+
+    "form": {
+      "namePlaceholder": "Votre nom",
+      "emailPlaceholder": "Adresse e-mail",
+      "subjectPlaceholder": "Sujet",
+      "messagePlaceholder": "Écrivez votre message",
+      "submit": "Envoyer le message"
+    },
+
+    "success": "Votre message a été envoyé avec succès ✔"
+  },
+
+  "Doctor": {
+    "title": "Président du groupe",
+    "aboutTitle": "À propos du président du groupe",
+    "aboutText": "Cheikh Dr Mohammed bin Saleh Al-Zahiri, fondateur et président du conseil d'administration, est l'une des figures économiques et sociales les plus éminentes du Royaume d'Arabie Saoudite et de la région du Golfe. Il fait partie des pionniers ayant contribué à l'établissement des infrastructures du Royaume dans les années 1980 et a joué un rôle significatif dans le développement économique du pays. Il est né le 8 Cha’ban 1373 H, correspondant au 23 avril 1954. Il appartient à l'une des tribus arabes connues du Najd dans la péninsule arabique, la tribu Harb, dont son père était l'un des cheikhs, et du côté maternel, il est affilié à la tribu Shammar. Il a fondé cette entité économique dans les années 1980 avec de grandes capacités et une perspicacité économique aiguë, accompagnée d'une solide réputation fondée sur la crédibilité et l'optimisme en affaires. Il est reconnu pour un leadership ferme mais flexible selon les besoins. Il a participé avec distinction à de nombreuses conférences et forums économiques, tant au niveau local qu'international, représentant des délégations commerciales et économiques ainsi que des conseils d'affaires.",
+    "positionsTitle": "Postes et adhésions",
+    "imageAlt": "Président du conseil d'administration",
+    "memberships": [
+      "Président du Conseil d'affaires saoudo-malaisien",
+      "Vice-président du Conseil d'affaires saoudo-ukrainien",
+      "Membre du comité exécutif du Conseil d'affaires saoudo-français",
+      "Membre exécutif du Conseil d'affaires saoudo-américain",
+      "Membre du Conseil d'affaires saoudo-égyptien",
+      "Membre du Conseil d'affaires saoudo-allemand",
+      "Membre du Conseil d'affaires saoudo-russe",
+      "Membre du Conseil d'affaires saoudo-turc",
+      "Membre du Conseil d'affaires saoudo-syrien",
+      "Membre du Conseil d'affaires saoudo-jordanien",
+      "Membre du Forum des affaires du Golfe",
+      "Participant aux conférences économiques de Davos, du Liban et de la Jordanie",
+      "Membre de l'Union internationale des hommes d'affaires",
+      "Membre de l'Organisation internationale de sécurité avancée et membre délégué du conseil dans plusieurs sociétés du Golfe et d'Arabie Saoudite"
+    ],
+    "achievementsTitle": "Réalisations sociales et culturelles",
+    "socialAchievements": "Le Dr Al-Zahiri a laissé des traces actives et tangibles dans le domaine social et humanitaire, notamment par sa participation efficace au Comité des amis des patients en Arabie Saoudite, le soutien aux orphelins, l'Association des enfants handicapés, l'Association des amis des familles de prisonniers, les sociétés de mémorisation du Coran, les associations de soutien aux expatriés (Awaser), l'Association des amis des patients atteints d'insuffisance rénale (Kilana), le Comité des amis des patients atteints de déficiences auditives et visuelles, ainsi que des comités de protection de l'environnement représentés par la préservation et le développement de la faune, parmi de nombreuses autres organisations humanitaires. Il a également apporté de larges contributions culturelles, notamment en fournissant des consultations en développement administratif pour les institutions et la restructuration des entreprises, en soutenant les étudiants de troisième cycle poursuivant un doctorat dans leurs recherches — en particulier dans les domaines administratifs et économiques — grâce à son expertise académique et professionnelle. Cheikh Dr Mohammed bin Saleh Al-Zahiri détient une maîtrise en économie et sciences politiques obtenue en 1981 et a ensuite obtenu son doctorat en économie et sciences politiques à l'Université du Maryland, aux États-Unis, en 2008. Il est auteur de nombreux articles périodiques couvrant les affaires économiques et sociales, le développement administratif, l'amélioration des performances économiques, la mondialisation, les principes du libre-échange et le développement des entreprises familiales. Il a également publié plusieurs livres spécialisés portant sur des sujets économiques et culturels.",
+    "quote": "Souvenez-vous toujours que rien n'est meilleur que de renouveler l'espoir de réussite. Dans la relation humaine entre le leader et le subordonné réside un esprit qui ravive l'optimisme dans l'âme et lui donne la force d'avancer sur son chemin. La victoire appartient toujours à l'individu optimiste — celui qui renouvelle l'espoir, possède la détermination et pratique la patience.",
+    "doctorName": "Dr Mohammed bin Saleh Al-Zahiri"
+  }
+}

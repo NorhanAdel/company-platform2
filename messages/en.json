@@ -1,0 +1,347 @@
+{
+  "nav": {
+    "logo": "Al",
+    "logoHighlight": "Zaheri",
+    "home": "Home",
+    "aboutGroup": "About Group",
+    "aboutChairman": "About Chairman",
+    "branches": "Branches",
+    "mediaCenter": "Media Center",
+    "careers": "Careers",
+    "contact": "Contact",
+    "dashboard": "Dashboard",
+    "langArabic": "العربية",
+    "langEnglish": "English",
+    "langFrench": "Français",
+    "langRussian": "Русский",
+    "langChinese": "中文"
+  },
+
+  "branches": {
+    "markets": "Markets",
+    "food": "Food",
+    "kitchens": "Kitchens",
+    "contracting": "Contracting",
+    "security": "Security",
+    "trading": "Trading",
+    "uae": "UAE",
+    "military": "Military"
+  },
+
+  "media": {
+    "articles": "Articles",
+    "news": "News",
+    "reports": "Reports"
+  },
+
+  "hero": {
+    "welcome": "Welcome to",
+    "company": "Al Dhaheri Companies",
+    "description": "One of the leading companies in Saudi Arabia and the Gulf region. Established in 1983 as a contracting branch, it has grown into an integrated group with ten diversified branches.",
+    "cta": "Discover More"
+  },
+
+  "topbar": {
+    "marquee": "Al Dhaheri Group is a prime example of business success",
+    "hours": "Sunday – Thursday | 9:00 AM – 6:00 PM",
+    "phoneNumber": "+966112320242",
+    "phoneNumberDisplay": "+966 11 232 0242"
+  },
+
+  "aboutUs": {
+    "title": "Learn More About Us",
+    "fixedText": "Get the consultation you need to achieve better business growth. Al Dhaheri Group is one of the leading companies in Saudi Arabia and the Gulf region. Established in 1983 as a contracting branch, the company developed its activities into an integrated group consisting of ten diversified branches across various fields.",
+    "tabs": {
+      "overview": "Overview",
+      "founder": "Dr. Mohammed bin Saleh Al-Dhaheri",
+      "vision": "Vision & Mission"
+    },
+    "content": {
+      "overview": "Al Dhaheri Group is one of the leading companies in Saudi Arabia and the Gulf region. Established in 1983 as a contracting branch, the company expanded its activities into an integrated group with ten diversified branches across various fields.",
+      "founder": "Al Dhaheri Group was established in 1403 AH - 1983 AD by Sheikh Dr. Mohammed bin Saleh Al-Dhaheri. It began in the contracting sector and expanded its activities to include 10 branches and companies across different sectors.",
+      "vision": "Al Dhaheri Group and its branches are among the leading companies in Saudi Arabia and the Gulf region, covering catering, services, operations, general contracting, and commercial agencies."
+    },
+    "imageAlt": "About the company"
+  },
+
+  "performance": {
+    "title": "We Focus on Achieving",
+    "highlight": "Excellent Performance",
+    "description": "Fast-growing sales – high-quality services 24/7 – expert team members serving our clients to deliver the best possible performance.",
+    "features": [
+      "Fast-growing sales",
+      "High-quality services 24/7",
+      "Expert team members",
+      "High-quality services",
+      "Support team available 24/7"
+    ],
+    "phoneRaw": "+966112320242",
+    "phoneDisplay": "+966 11 232 0242",
+    "imageAlt": "Company office"
+  },
+
+  "branche": {
+    "title": "Our Branches",
+    "items": [
+      "Gulf Kitchen Equipment Branch",
+      "Food Supplies & Catering Services Branch",
+      "Central Markets & Restaurants Branch",
+      "Gulf Kitchen Equipment Branch",
+      "Food Supplies & Catering Services Branch",
+      "Central Markets & Restaurants Branch",
+      "Food Supplies & Catering Services Branch",
+      "Central Markets & Restaurants Branch"
+    ],
+    "more": "Learn More",
+    "audioNotSupported": "Your browser does not support audio playback"
+  },
+
+  "workSteps": {
+    "title": "Core Work Steps",
+    "steps": [
+      {
+        "title": "Planning",
+        "desc": "We define a strategy that fits your needs and goals."
+      },
+      {
+        "title": "Cost Estimation",
+        "desc": "We calculate costs accurately to ensure maximum value within budget."
+      },
+      {
+        "title": "Project Execution",
+        "desc": "We supervise implementation to ensure efficiency and high quality."
+      },
+      {
+        "title": "Achieving Success",
+        "desc": "We ensure successful project completion with full professionalism."
+      }
+    ]
+  },
+
+  "whyChooseUs": {
+    "title": "Why Choose Us? We Are Experts in Business Solutions",
+    "items": [
+      {
+        "title": "Dr. Mohammed bin Saleh Al-Dhaheri",
+        "content": "Sheikh Dr. Mohammed bin Saleh Al-Dhaheri, Founder and Chairman, is one of the prominent economic and social figures in Saudi Arabia and the Gulf. He was among the pioneers who contributed to building the Kingdom’s infrastructure in the 1980s and played a significant role in economic development."
+      },
+      {
+        "title": "Overview",
+        "content": "Al-Dhaheri Group is one of the leading companies in Saudi Arabia and the Gulf region. Established in 1983, it began in the contracting sector and later expanded to include more than 10 branches and companies covering contracting, catering, services, operations, and commercial agencies."
+      },
+      {
+        "title": "Vision & Mission",
+        "content": "We strive to provide integrated business solutions according to the highest quality standards, with professionalism, sustainability, and long-term strategic partnerships that create real value for our clients."
+      }
+    ]
+  },
+
+  "banner": {
+    "title": "Do You Need Business Consulting?",
+    "contactLink": "Contact Us",
+    "button": "Let's Work Together"
+  },
+
+  "contact": {
+    "title": "Contact Us",
+    "items": [
+      {
+        "title": "Call Us",
+        "value": "+966 11 232 0242"
+      },
+      {
+        "title": "Email Us",
+        "value": "Hala@al-dhahry-group.com"
+      },
+      {
+        "title": "Visit Us",
+        "value": "Al Nahda Road, Al-Dhaheri Group, Al Rabwah, Riyadh 12821"
+      }
+    ]
+  },
+
+  "easySteps": {
+    "title": "Your Solution in 3 Simple Steps",
+    "subtitle": "We are here to make things easier for you. By following these three simple steps, we ensure your needs are handled quickly and efficiently without complications.",
+    "steps": [
+      {
+        "title": "Quick Contact",
+        "desc": "Call us or fill out the online form to explain your needs."
+      },
+      {
+        "title": "Analysis & Evaluation",
+        "desc": "We analyze your request and provide the most suitable solution."
+      },
+      {
+        "title": "Execution & Follow-up",
+        "desc": "We implement the solution swiftly and follow up to ensure your complete satisfaction."
+      }
+    ]
+  },
+
+  "footer": {
+    "companyName": "Al-Dhaheri Group",
+    "about": "One of the leading companies in Saudi Arabia and the Gulf region.",
+    "branchesTitle": "Our Main Branches",
+    "branches": [
+      "Central Markets & Restaurants Branch",
+      "Food Supplies & Catering Services Branch",
+      "Wajar Al Khaleej Kitchen Equipment Branch",
+      "General Contracting Branch",
+      "Al-Qa'qaa Security Services Branch"
+    ],
+    "contactTitle": "Contact Us",
+    "contact": {
+      "phone": "Call Us",
+      "email": "Email",
+      "address": "Our Location",
+      "addressValue": "Al Nahda Road, Al-Dhaheri Group, Al Rabwah, Riyadh 12821"
+    },
+    "copyright": "Al-Dhaheri Group - Copyright 2025. All rights reserved."
+  },
+
+  "blog": {
+    "subtitle": "News & Articles",
+    "title": "Latest Blogs & News",
+    "readMore": "Read More"
+  },
+
+  "About": {
+    "hero": {
+      "title": "About the Group"
+    },
+    "company": {
+      "title": "Al-Dhaheri Group",
+      "paragraph1": "Al-Dhaheri Group and its subsidiaries are considered among the leading companies in the Kingdom of Saudi Arabia and the Gulf region. The group was established in 1403 AH – 1983 AD by Sheikh Dr. Mohammed bin Saleh Al-Dhaheri. Although its journey began in the contracting sector, its activities later expanded to include 10 branches and companies across various sectors, including advertising, services, operations, general contracting, commercial agencies, commercial operations, military and public security equipment, commercial markets and restaurants, commercial marketing, security and guarding, aviation operations, oil services, and several other divisions.",
+      "paragraph2": "The group was selected among the top 100 companies and economic institutions in the Kingdom and the Gulf according to the GCC Economic Report in 2000. It was reselected among the top 100 economic companies in the Kingdom in the 2008 economic report prepared by Al-Eqtisadiah newspaper. The company’s project execution policy is distinguished by credibility, efficient project management, a strong professional reputation, and competitive performance. The group has also been committed to developing and maintaining its workforce, promoting humane leadership and teamwork, and adopting the latest technologies and training programs to enhance operational efficiency. The total number of employees across all branches has exceeded 7,000."
+    },
+    "numbers": {
+      "title": "Al-Dhaheri in Numbers",
+      "subtitle": "Largest investment group in KSA and GCC",
+      "items": {
+        "solutions": "Business Solutions",
+        "experts": "Solution Experts",
+        "partners": "Global Partners",
+        "years": "Years of Experience",
+        "employees": "Employees",
+        "activities": "Various Activities"
+      }
+    },
+    "structure": {
+      "title": "Organizational Structure"
+    },
+    "why": {
+      "smallTitle": "Why Choose Us?",
+      "title": "We are experienced in",
+      "highlight": "Business Solutions"
+    },
+    "accordion": {
+      "founder": {
+        "title": "Mohammed bin Saleh Al-Dhaheri",
+        "content": "Chairman and prominent economic figure."
+      },
+      "overview": {
+        "title": "Overview",
+        "content": "The group operates across multiple sectors."
+      },
+      "vision": {
+        "title": "Vision & Mission",
+        "content": "To lead in delivering high-quality services."
+      }
+    }
+  },
+
+  "Hero": {
+    "home": "Home"
+  },
+
+  
+  "careers": {
+    "heroBadge": "Join Our Team",
+    "heroTitle": "Build Your Future With Us",
+    "heroDescription": "We are always looking for talented people to join our team and contribute to our vision.",
+    "cards": {
+      "title": "Be Part of Our Team",
+      "description": "We believe our success starts with talented and ambitious people. If you are looking for an opportunity to develop your skills and build a successful career, we would love to hear from you.",
+      "phone": "Phone",
+      "email": "Email",
+      "location": "Location"
+    },
+    "applyTitle": "Apply for a Position",
+    "form": {
+      "description": "Fill in the following information and attach your CV to apply for the position.",
+      "name": "Full Name",
+      "namePlaceholder": "Enter your full name",
+      "phone": "Phone Number",
+      "phonePlaceholder": "Enter your phone number",
+      "job": "Job Position",
+      "cv": "CV / Resume",
+      "cvPlaceholder": "Click to select a PDF file",
+      "submitting": "Submitting...",
+      "submit": "Submit Application"
+    },
+    "jobs": {
+      "placeholder": "Select a position",
+      "frontend": "Frontend Developer",
+      "backend": "Backend Developer",
+      "fullstack": "Full Stack Developer",
+      "uiux": "UI/UX Designer",
+      "software": "Software Engineer"
+    },
+    "errors": {
+      "name": "Please enter your full name",
+      "phone": "Please enter your phone number",
+      "job": "Please select a job position",
+      "cv": "Please attach your CV",
+      "cvSize": "File size must not exceed 5MB",
+      "submit": "An error occurred while submitting your application. Please try again."
+    },
+    "success": "Your application has been submitted successfully! We will contact you soon."
+  },
+  "contactPage": {
+    "heroTitle": "Contact Us",
+    "cards": {
+      "call": "Call Us",
+      "email": "Email Us",
+      "visit": "Visit Us",
+      "address": "Al Nahda Road – Al Rabwah – Riyadh"
+    },
+    "sectionTitle": "Need Help? Let’s Get in Touch",
+    "form": {
+      "namePlaceholder": "Your Name",
+      "emailPlaceholder": "Email Address",
+      "subjectPlaceholder": "Subject",
+      "messagePlaceholder": "Write Your Message",
+      "submit": "Send Message"
+    },
+    "success": "Your message has been sent successfully ✔"
+  },
+
+  "Doctor": {
+    "title": "Group Chairman",
+    "aboutTitle": "About the Group Chairman",
+    "aboutText": "Sheikh Dr. Mohammed bin Saleh Al-Dhaheri, Founder and Chairman of the Board, is one of the prominent economic and social figures in the Kingdom of Saudi Arabia and the Gulf region. He is among the pioneers who contributed to establishing the Kingdom’s infrastructure during the 1980s and played a significant role in the economic development the country witnessed. He founded this economic entity in the 1980s with strong capability and sharp economic insight, accompanied by a solid reputation built on credibility and optimism in business. He is known for firm yet flexible leadership according to requirements. He has participated with distinction in numerous economic conferences and forums locally and internationally, representing commercial and economic delegations and business councils.",
+    "positionsTitle": "Positions & Memberships",
+    "imageAlt": "Chairman of the Board",
+    "memberships": [
+      "Chairman of the Saudi-Malaysian Business Council",
+      "Vice Chairman of the Saudi-Ukrainian Business Council",
+      "Executive Committee Member of the Saudi-French Business Council",
+      "Executive Member of the Saudi-American Business Council",
+      "Member of the Saudi-Egyptian Business Council",
+      "Member of the Saudi-German Business Council",
+      "Member of the Saudi-Russian Business Council",
+      "Member of the Saudi-Turkish Business Council",
+      "Member of the Saudi-Syrian Business Council",
+      "Member of the Saudi-Jordanian Business Council",
+      "Member of the Gulf Business Forum",
+      "Participant in economic conferences and international business forums",
+      "Member of the International Businessmen Union",
+      "Member of international security organizations and board member in several Gulf and Saudi companies"
+    ],
+    "achievementsTitle": "Social & Cultural Achievements",
+    "socialAchievements": "Dr. Al-Dhaheri has left active and tangible marks in the social and humanitarian field, including his effective participation in the Friends of Patients Committee in Saudi Arabia, supporting orphans, the Disabled Children Association, the Friends of Prisoners’ Families Association, Qur’an memorization societies, expatriate support associations, kidney failure patient support organizations, committees supporting people with hearing and visual disabilities, and environmental protection initiatives. He has also made broad cultural contributions, including administrative development consultations for institutions and corporate restructuring, in addition to supporting postgraduate students pursuing doctoral degrees in administrative and economic fields through his academic and professional expertise. He has authored numerous articles covering economic and social affairs, administrative development, economic performance improvement, globalization, free trade, and family business development. He has also published several specialized books focused on economic and cultural topics.",
+    "quote": "Always remember that nothing is better than renewing hope for success. The human relationship between leader and subordinate creates a spirit that revives optimism within the soul and gives it the strength to move forward. Victory always belongs to the optimistic individual who renews hope, possesses determination, and practices patience.",
+    "doctorName": "Dr. Mohammed bin Saleh Al-Dhaheri"
+  }
+}
