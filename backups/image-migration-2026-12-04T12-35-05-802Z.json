@@ -1,0 +1,40 @@
+{
+  "database": "test",
+  "createdAt": "2026-12-04T12:35:05.813Z",
+  "collections": {
+    "branches": [
+      {
+        "_id": "6aad16600edb5479d75cb123",
+        "mainImage": "/uploads/1789728351720-2024-Oct-Tue_6705083a1d342.png",
+        "images": [
+          "/uploads/1789728352004-2025-Oct-Thu_68de82c63b811.jpg",
+          "/uploads/1789728352049-2025-Oct-Thu_68de82c63e6ea.jpg",
+          "/uploads/1789728352065-2025-Oct-Thu_68de82c63e16f.jpg",
+          "/uploads/1789728352070-2025-Oct-Thu_68de82c63e41f.jpg"
+        ]
+      }
+    ],
+    "news": [
+      {
+        "_id": "6ab82283b9bf63b6b48ba6c3",
+        "images": [
+          "/uploads/1790452355811-v19g9g-2025-Oct-Tue-68f7898a3b12c.png"
+        ]
+      },
+      {
+        "_id": "6ab8232fb9bf63b6b48ba6d2",
+        "images": [
+          "/uploads/1790452527943-0csihz-2024-Oct-Tue-6705083a1d342.png"
+        ]
+      }
+    ],
+    "reports": [
+      {
+        "_id": "6ac13f852774c7114c9a0c10",
+        "images": [
+          "/uploads/1791049605600-tycgmg-0RReJ8ya0q59GIp5jJSZcJaQ92zJ0IeLeajGuJv9USujn5FDjZaW7DF63QaI6znLZyD0eKC7cMoattSM63mJl4laBjDPvuDmJvSYSMS48okpyfn0eQF-PaQk-ubJxxMP5CP-Zu58ehhPYXh-sJK0AgPgF5yf60Gkh6YoezAF4ZDqegxbw8A-pnNeSzXtyPt8.jpg"
+        ]
+      }
+    ]
+  }
+}
