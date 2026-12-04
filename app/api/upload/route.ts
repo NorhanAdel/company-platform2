@@ -1,9 +1,14 @@
+
 import { NextResponse } from "next/server";
-import { mkdir, writeFile } from "fs/promises";
-import path from "path";
-import { randomUUID } from "crypto";
+import { v2 as cloudinary } from "cloudinary";
 
 export const runtime = "nodejs";
+
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+});
 
 export async function POST(req: Request) {
   try {
@@ -17,16 +22,14 @@ export async function POST(req: Request) {
       );
     }
 
-    const allowedTypes: Record<string, string> = {
-      "image/jpeg": ".jpg",
-      "image/png": ".png",
-      "image/webp": ".webp",
-      "image/gif": ".gif",
-    };
+    const allowedTypes = [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "image/gif",
+    ];
 
-    const extension = allowedTypes[file.type];
-
-    if (!extension) {
+    if (!allowedTypes.includes(file.type)) {
       return NextResponse.json(
         { error: "Unsupported image type" },
         { status: 400 }
@@ -42,23 +45,51 @@ export async function POST(req: Request) {
       );
     }
 
-    const uploadDir = path.join(
-      process.cwd(),
-      "public",
-      "uploads"
-    );
+    if (
+      !process.env.CLOUDINARY_CLOUD_NAME ||
+      !process.env.CLOUDINARY_API_KEY ||
+      !process.env.CLOUDINARY_API_SECRET
+    ) {
+      throw new Error("Cloudinary environment variables are missing");
+    }
 
-    await mkdir(uploadDir, { recursive: true });
-
-    const filename = `${randomUUID()}${extension}`;
-    const filePath = path.join(uploadDir, filename);
     const buffer = Buffer.from(await file.arrayBuffer());
 
-    await writeFile(filePath, buffer);
+    const result = await new Promise<{
+      secure_url: string;
+      public_id: string;
+    }>((resolve, reject) => {
+      const stream = cloudinary.uploader.upload_stream(
+        {
+          folder: "al-dhaheri/uploads",
+          resource_type: "image",
+        },
+        (error, uploadedFile) => {
+          if (error) {
+            reject(error);
+            return;
+          }
+
+          if (!uploadedFile) {
+            reject(new Error("Image upload failed"));
+            return;
+          }
+
+          resolve({
+            secure_url: uploadedFile.secure_url,
+            public_id: uploadedFile.public_id,
+          });
+        }
+      );
+
+      stream.end(buffer);
+    });
 
     return NextResponse.json({
       success: true,
-      path: `/uploads/${filename}`,
+      path: result.secure_url,
+      url: result.secure_url,
+      public_id: result.public_id,
     });
   } catch (error) {
     console.error("Upload failed:", error);
