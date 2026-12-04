@@ -1,0 +1,48 @@
+{
+  "createdAt": "2026-12-04T20:36:26.391Z",
+  "database": "test",
+  "collections": {
+    "branches": [
+      {
+        "_id": "6aad16600edb5479d75cb123",
+        "images": {
+          "mainImage": "https://res.cloudinary.com/dgvduohvi/image/upload/v1796389213/al-dhaheri/uploads/fd6b0279ab1832009563d2ba148514e06e45ad80a78a5570ad264f41493aaec5.png",
+          "images": [
+            "https://res.cloudinary.com/dgvduohvi/image/upload/v1796389216/al-dhaheri/uploads/3d794b9b1c5c56fcb8a16949b308cd707d29daf6a0f693d78d7c9d127215b875.jpg",
+            "https://res.cloudinary.com/dgvduohvi/image/upload/v1796389218/al-dhaheri/uploads/04c37ea0caf2dc25080ef89a2a1151d85e11e36264823aedaced9454a6d309fb.jpg",
+            "https://res.cloudinary.com/dgvduohvi/image/upload/v1796389219/al-dhaheri/uploads/16f71bbf194ecdeff1067d092c1004d9393f55cf15c727b84bc8a946a8a572b3.jpg",
+            "https://res.cloudinary.com/dgvduohvi/image/upload/v1796389220/al-dhaheri/uploads/54012c4b7096b746726c5244d655fe05b6093a63656bb3b08ab864745463d7cd.jpg"
+          ]
+        }
+      }
+    ],
+    "news": [
+      {
+        "_id": "6ab82283b9bf63b6b48ba6c3",
+        "images": {
+          "images": [
+            "https://res.cloudinary.com/dgvduohvi/image/upload/v1796389223/al-dhaheri/uploads/011ac7edd255d02f0fa757f6d530305f787869b22d0eb50180527b5c4d0af6b8.png"
+          ]
+        }
+      },
+      {
+        "_id": "6ab8232fb9bf63b6b48ba6d2",
+        "images": {
+          "images": [
+            "https://res.cloudinary.com/dgvduohvi/image/upload/v1796389226/al-dhaheri/uploads/6fc1e29382fd45bc68aa3e869e7ac3cfe0176502969427e724bde1a90a166707.png"
+          ]
+        }
+      }
+    ],
+    "reports": [
+      {
+        "_id": "6ac13f852774c7114c9a0c10",
+        "images": {
+          "images": [
+            "https://res.cloudinary.com/dgvduohvi/image/upload/v1796389227/al-dhaheri/uploads/f5b61b237875f7380d6e5c0c988272870fdd993bea11cc398e92c8b15c6b3018.jpg"
+          ]
+        }
+      }
+    ]
+  }
+}
