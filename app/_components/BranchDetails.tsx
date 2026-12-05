@@ -1,7 +1,7 @@
+
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
 import { RefObject } from "react";
 
 type Branch = {
@@ -19,12 +19,19 @@ type BranchDetailsProps = {
   theme?: string;
 };
 
+function getMediaUrl(url?: string) {
+  if (!url) return "";
+  return url.trim();
+}
+
 export function BranchDetails({
   branch,
   sectionRef,
   theme,
 }: BranchDetailsProps) {
   const isDark = theme === "dark";
+  const mainImage = getMediaUrl(branch.mainImage);
+  const mainAudio = getMediaUrl(branch.mainAudio);
 
   return (
     <section ref={sectionRef} className="space-y-16 sm:space-y-20 md:space-y-24">
@@ -35,14 +42,18 @@ export function BranchDetails({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <Image
-            src={branch.mainImage}
-            alt={branch.name}
-            fill
-            priority
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 70vw, 100vw"
-            className="object-cover"
-          />
+          {mainImage && (
+            <img
+              src={mainImage}
+              alt={branch.name}
+              className="absolute inset-0 w-full h-full object-cover"
+              loading="eager"
+              onError={(e) => {
+                console.error("Failed to load branch main image:", mainImage);
+                e.currentTarget.style.display = "none";
+              }}
+            />
+          )}
 
           <div className="absolute inset-0 bg-black/40" />
 
@@ -51,14 +62,14 @@ export function BranchDetails({
           </h2>
         </motion.div>
 
-        {branch.mainAudio && (
+        {mainAudio && (
           <audio
             controls
             className={`w-full rounded-xl ${
               isDark ? "bg-white" : "bg-gray-800"
             }`}
           >
-            <source src={branch.mainAudio} type="audio/mpeg" />
+            <source src={mainAudio} />
             المتصفح لا يدعم تشغيل الصوت.
           </audio>
         )}

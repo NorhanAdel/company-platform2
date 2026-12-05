@@ -1,8 +1,8 @@
+
 "use client";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
-import Image from "next/image";
 
 import "swiper/css";
 import "swiper/css/navigation";
@@ -19,7 +19,11 @@ export default function BranchGallerySlider({
 }: BranchGallerySliderProps) {
   const isDark = theme === "dark";
 
-  if (!images || images.length === 0) {
+  const validImages = (images || [])
+    .filter((img) => typeof img === "string" && img.trim() !== "")
+    .map((img) => img.trim());
+
+  if (validImages.length === 0) {
     return null;
   }
 
@@ -51,7 +55,7 @@ export default function BranchGallerySlider({
             isDark ? "text-gray-500" : "text-gray-400"
           }`}
         >
-          <span>{images.length}</span>
+          <span>{validImages.length}</span>
           <span>صور</span>
         </div>
       </div>
@@ -85,7 +89,7 @@ export default function BranchGallerySlider({
           }}
           className="branch-gallery !pb-12"
         >
-          {images.map((img, i) => (
+          {validImages.map((img, i) => (
             <SwiperSlide key={`${img}-${i}`}>
               <div
                 className={`relative h-[260px] sm:h-[300px] md:h-[340px] lg:h-[380px] overflow-hidden rounded-2xl sm:rounded-3xl ${
@@ -94,12 +98,14 @@ export default function BranchGallerySlider({
                     : "bg-gray-800 shadow-[0_15px_40px_rgba(0,0,0,0.35)]"
                 }`}
               >
-                <Image
+                <img
                   src={img}
                   alt={`صورة ${i + 1}`}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-700 ease-out hover:scale-110"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out hover:scale-110"
+                  loading="lazy"
+                  onError={() => {
+                    console.error("Failed to load gallery image:", img);
+                  }}
                 />
 
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
@@ -146,9 +152,7 @@ export default function BranchGallerySlider({
       </div>
 
       <div className="flex items-center justify-center mt-2">
-        <div
-          className={`branch-gallery-pagination flex items-center justify-center gap-2 min-h-[20px]`}
-        />
+        <div className="branch-gallery-pagination flex items-center justify-center gap-2 min-h-[20px]" />
       </div>
 
       <style jsx global>{`
