@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -15,7 +16,7 @@ export default function BlogSwiperAlt() {
   const t = useTranslations("blog");
   const locale = useLocale();
 
-  const isLight = theme === "dark";
+  const isLight = theme === "light";
 
   return (
     <section
@@ -121,7 +122,9 @@ export default function BlogSwiperAlt() {
                   <div
                     className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
                     style={{
-                      backgroundImage: `url(${slide.image})`,
+                      backgroundImage: slide.image
+                        ? `url("${slide.image}")`
+                        : "none",
                     }}
                   />
 
