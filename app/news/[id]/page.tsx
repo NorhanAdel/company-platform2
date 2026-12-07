@@ -20,15 +20,30 @@ interface NewsItem {
   _id: string;
   title: string;
   description: string;
-  createdAt?: string;
   date?: string;
+  createdAt?: string;
   images: string[];
 }
 
-function getLocalizedText(value: any, locale: string) {
+function getLocalizedText(value: any, locale: string): string {
   if (typeof value === "string") return value;
   if (!value) return "";
+
   return value[locale] || value.ar || value.en || "";
+}
+
+function formatDate(date?: string, locale?: string) {
+  if (!date) return "";
+
+  const parsedDate = new Date(date);
+
+  if (Number.isNaN(parsedDate.getTime())) return "";
+
+  return parsedDate.toLocaleDateString(locale || "ar", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
 }
 
 export default function NewsDetails() {
@@ -65,45 +80,51 @@ export default function NewsDetails() {
         ]);
 
         const newsResult = await newsResponse.json();
+        const allNewsResult = await allNewsResponse.json();
 
-        if (!newsResponse.ok || !newsResult.success) {
-          throw new Error(newsResult.message || "Failed to load news");
+        if (!newsResponse.ok || !newsResult.success || !newsResult.data) {
+          throw new Error(
+            newsResult.message || "Failed to load news"
+          );
         }
 
         const item = newsResult.data;
 
         const formattedNews: NewsItem = {
           ...item,
+          _id: String(item._id),
           title: getLocalizedText(item.title, locale),
           description: getLocalizedText(item.description, locale),
+          date: item.date || item.createdAt || "",
           images: Array.isArray(item.images) ? item.images : [],
         };
 
-        let formattedAllNews: NewsItem[] = [];
-
-        if (allNewsResponse.ok) {
-          const allNewsResult = await allNewsResponse.json();
-
-          const items = Array.isArray(allNewsResult.data)
-            ? allNewsResult.data
-            : Array.isArray(allNewsResult.news)
-              ? allNewsResult.news
-              : [];
-
-          formattedAllNews = items.map((item: any) => ({
-            ...item,
-            title: getLocalizedText(item.title, locale),
-            description: getLocalizedText(item.description, locale),
-            images: Array.isArray(item.images) ? item.images : [],
-          }));
-        }
+        const formattedAllNews: NewsItem[] =
+          allNewsResponse.ok &&
+          allNewsResult.success &&
+          Array.isArray(allNewsResult.data)
+            ? allNewsResult.data.map((item: any) => ({
+                ...item,
+                _id: String(item._id),
+                title: getLocalizedText(item.title, locale),
+                description: getLocalizedText(
+                  item.description,
+                  locale
+                ),
+                date: item.date || item.createdAt || "",
+                images: Array.isArray(item.images)
+                  ? item.images
+                  : [],
+              }))
+            : [];
 
         if (!active) return;
 
         setNews(formattedNews);
+
         setAllNews(
           formattedAllNews.filter(
-            (item) => String(item._id) !== String(id)
+            (item) => item._id !== String(id)
           )
         );
       } catch (err) {
@@ -126,7 +147,9 @@ export default function NewsDetails() {
     };
   }, [id, locale]);
 
-  const goBack = () => router.push(`/${locale}/news`);
+  const goBack = () => {
+    router.push(`/${locale}/news`);
+  };
 
   const openNews = (newsId: string) => {
     router.push(`/${locale}/news/${newsId}`);
@@ -138,11 +161,15 @@ export default function NewsDetails() {
   const textMain = isDark ? "text-gray-900" : "text-white";
   const textSecondary = isDark ? "text-gray-600" : "text-gray-300";
   const muted = isDark ? "text-gray-500" : "text-gray-400";
-  const borderColor = isDark ? "border-gray-200" : "border-gray-700";
+  const borderColor = isDark
+    ? "border-gray-200"
+    : "border-gray-700";
 
   if (loading) {
     return (
-      <div className={`min-h-screen flex items-center justify-center ${bgMain}`}>
+      <div
+        className={`min-h-screen flex items-center justify-center ${bgMain}`}
+      >
         <div className="w-12 h-12 border-4 border-[#F68048] border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -169,23 +196,21 @@ export default function NewsDetails() {
     );
   }
 
-  const date = news.createdAt || news.date;
-
-  const formattedDate = date
-    ? new Date(date).toLocaleDateString(locale, {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
-    : "";
+  const formattedDate = formatDate(
+    news.date || news.createdAt,
+    locale
+  );
 
   return (
-    <main className={`${bgMain} min-h-screen transition-colors duration-500`}>
+    <main
+      className={`${bgMain} min-h-screen transition-colors duration-500`}
+    >
       <Hero title="الأخبار" currentPage={news.title} />
 
       <div
         className={`w-full px-4 sm:px-6 md:px-10 lg:px-16 xl:px-24 py-12 sm:py-16 space-y-14 ${textMain}`}
       >
+        {/* Back Button */}
         <button
           onClick={goBack}
           className={`flex items-center gap-2 font-semibold transition-colors ${
@@ -198,7 +223,7 @@ export default function NewsDetails() {
           الرجوع للأخبار
         </button>
 
-        {/* News Details */}
+        {/* Main News */}
         <motion.section
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -234,7 +259,6 @@ export default function NewsDetails() {
 
             {/* Content - 50% */}
             <div className="w-full min-w-0 flex flex-col justify-center py-5 sm:py-8 lg:py-10 px-2 sm:px-4 lg:px-6 space-y-7">
-
               <div className="flex items-center gap-3">
                 <span className="w-10 h-1 bg-[#F68048] rounded-full" />
 
@@ -251,7 +275,10 @@ export default function NewsDetails() {
 
               {formattedDate && (
                 <div className={`flex items-center gap-3 ${muted}`}>
-                  <CalendarDays size={20} className="text-[#F68048] shrink-0" />
+                  <CalendarDays
+                    size={20}
+                    className="text-[#F68048] shrink-0"
+                  />
 
                   <span className="text-sm sm:text-base">
                     {formattedDate}
@@ -259,7 +286,11 @@ export default function NewsDetails() {
                 </div>
               )}
 
-              <div className={`w-full h-px ${isDark ? "bg-gray-200" : "bg-gray-600"}`} />
+              <div
+                className={`w-full h-px ${
+                  isDark ? "bg-gray-200" : "bg-gray-600"
+                }`}
+              />
 
               <p
                 className={`${textSecondary} text-base sm:text-lg leading-[2.2] text-right whitespace-pre-line`}
@@ -269,10 +300,15 @@ export default function NewsDetails() {
 
               <div className="flex items-center gap-3 pt-3">
                 <div className="w-11 h-11 rounded-xl bg-[#F68048]/10 flex items-center justify-center shrink-0">
-                  <Newspaper size={21} className="text-[#F68048]" />
+                  <Newspaper
+                    size={21}
+                    className="text-[#F68048]"
+                  />
                 </div>
 
-                <span className={`${textSecondary} text-sm font-semibold`}>
+                <span
+                  className={`${textSecondary} text-sm font-semibold`}
+                >
                   مجموعة الظاهري
                 </span>
               </div>
@@ -280,17 +316,22 @@ export default function NewsDetails() {
           </div>
         </motion.section>
 
-        {/* News Gallery */}
+        {/* Gallery */}
         {news.images?.length > 1 && (
           <section className="space-y-8">
             <div className="flex items-center justify-between flex-wrap gap-4">
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded-xl bg-[#F68048]/10 flex items-center justify-center">
-                  <ImageIcon size={25} className="text-[#F68048]" />
+                  <ImageIcon
+                    size={25}
+                    className="text-[#F68048]"
+                  />
                 </div>
 
                 <div>
-                  <h2 className={`${textMain} text-2xl font-extrabold`}>
+                  <h2
+                    className={`${textMain} text-2xl font-extrabold`}
+                  >
                     معرض الصور
                   </h2>
 
@@ -312,7 +353,10 @@ export default function NewsDetails() {
                   initial={{ opacity: 0, y: 25 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: index * 0.1,
+                  }}
                   whileHover={{ y: -5 }}
                   className="relative h-64 sm:h-72 rounded-2xl overflow-hidden shadow-lg group"
                 >
@@ -339,11 +383,16 @@ export default function NewsDetails() {
             <div className="flex items-center justify-between flex-wrap gap-4">
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded-xl bg-[#F68048]/10 flex items-center justify-center">
-                  <Newspaper size={25} className="text-[#F68048]" />
+                  <Newspaper
+                    size={25}
+                    className="text-[#F68048]"
+                  />
                 </div>
 
                 <div>
-                  <h2 className={`${textMain} text-2xl sm:text-3xl font-extrabold`}>
+                  <h2
+                    className={`${textMain} text-2xl sm:text-3xl font-extrabold`}
+                  >
                     كل الأخبار
                   </h2>
 
@@ -364,15 +413,10 @@ export default function NewsDetails() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {allNews.map((item, index) => {
-                const itemDate = item.createdAt || item.date;
-
-                const itemFormattedDate = itemDate
-                  ? new Date(itemDate).toLocaleDateString(locale, {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric",
-                    })
-                  : "";
+                const itemFormattedDate = formatDate(
+                  item.date || item.createdAt,
+                  locale
+                );
 
                 return (
                   <motion.article
@@ -380,7 +424,10 @@ export default function NewsDetails() {
                     initial={{ opacity: 0, y: 25 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: index * 0.08 }}
+                    transition={{
+                      duration: 0.5,
+                      delay: index * 0.08,
+                    }}
                     whileHover={{ y: -7 }}
                     onClick={() => openNews(item._id)}
                     className={`${bgSecondary} rounded-2xl overflow-hidden shadow-lg cursor-pointer group border ${borderColor} transition-all duration-300`}
@@ -394,7 +441,10 @@ export default function NewsDetails() {
                         />
                       ) : (
                         <div className="w-full h-full bg-gray-200 flex items-center justify-center">
-                          <Newspaper size={45} className="text-[#F68048]" />
+                          <Newspaper
+                            size={45}
+                            className="text-[#F68048]"
+                          />
                         </div>
                       )}
 
@@ -403,17 +453,26 @@ export default function NewsDetails() {
 
                     <div className="p-5 space-y-4">
                       {itemFormattedDate && (
-                        <div className={`flex items-center gap-2 ${muted} text-sm`}>
-                          <CalendarDays size={16} className="text-[#F68048]" />
+                        <div
+                          className={`flex items-center gap-2 ${muted} text-sm`}
+                        >
+                          <CalendarDays
+                            size={16}
+                            className="text-[#F68048]"
+                          />
                           {itemFormattedDate}
                         </div>
                       )}
 
-                      <h3 className={`${textMain} text-lg font-extrabold leading-relaxed line-clamp-2`}>
+                      <h3
+                        className={`${textMain} text-lg font-extrabold leading-relaxed line-clamp-2`}
+                      >
                         {item.title}
                       </h3>
 
-                      <p className={`${textSecondary} text-sm leading-7 line-clamp-3`}>
+                      <p
+                        className={`${textSecondary} text-sm leading-7 line-clamp-3`}
+                      >
                         {item.description}
                       </p>
 
@@ -435,6 +494,7 @@ export default function NewsDetails() {
           </section>
         )}
 
+        {/* Back to News */}
         <div className="flex justify-center pt-4">
           <button
             onClick={goBack}
