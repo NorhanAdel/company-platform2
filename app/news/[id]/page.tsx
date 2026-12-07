@@ -92,13 +92,13 @@ export default function NewsDetails() {
     };
   }, [id, locale]);
 
+  const goBack = () => router.push(`/${locale}/news`);
+
   const bgMain = isDark ? "bg-gray-900" : "bg-gray-50";
   const bgSecondary = isDark ? "bg-gray-800" : "bg-white";
   const textMain = isDark ? "text-white" : "text-gray-900";
   const textSecondary = isDark ? "text-gray-300" : "text-gray-600";
   const muted = isDark ? "text-gray-400" : "text-gray-500";
-
-  const goBack = () => router.push(`/${locale}/news`);
 
   if (loading) {
     return (
@@ -110,7 +110,7 @@ export default function NewsDetails() {
 
   if (error || !news) {
     return (
-      <div className={`${bgMain} min-h-screen`}>
+      <main className={`${bgMain} min-h-screen`}>
         <Hero title="الأخبار" currentPage="تفاصيل الخبر" />
 
         <div className="min-h-[400px] flex flex-col items-center justify-center gap-6">
@@ -120,12 +120,12 @@ export default function NewsDetails() {
 
           <button
             onClick={goBack}
-            className="bg-[#F68048] text-white px-7 py-3 rounded-full"
+            className="bg-[#F68048] text-white px-7 py-3 rounded-full hover:bg-[#e66d36] transition"
           >
             الرجوع للأخبار
           </button>
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -144,7 +144,7 @@ export default function NewsDetails() {
       <Hero title="الأخبار" currentPage={news.title} />
 
       <div
-        className={`w-full px-4 sm:px-6 md:px-10 lg:px-16 xl:px-28 py-12 sm:py-16 md:py-20 space-y-12 sm:space-y-16 ${textMain}`}
+        className={`w-full px-4 sm:px-6 md:px-10 lg:px-16 xl:px-24 py-12 sm:py-16 space-y-14 ${textMain}`}
       >
         <button
           onClick={goBack}
@@ -162,16 +162,17 @@ export default function NewsDetails() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className={`rounded-2xl sm:rounded-3xl p-5 sm:p-8 md:p-10 lg:p-12 ${bgSecondary}`}
+          className={`${bgSecondary} rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-lg`}
         >
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
 
-            <div className="lg:col-span-2">
+            {/* Image - 50% */}
+            <div className="w-full min-w-0">
               {news.images?.[0] ? (
                 <motion.div
-                  whileHover={{ scale: 1.02 }}
+                  whileHover={{ scale: 1.01 }}
                   transition={{ duration: 0.4 }}
-                  className="relative w-full h-[300px] sm:h-[400px] lg:h-[480px] rounded-2xl overflow-hidden shadow-xl"
+                  className="relative w-full h-[350px] sm:h-[450px] lg:h-full lg:min-h-[550px] rounded-2xl overflow-hidden"
                 >
                   <img
                     src={news.images[0]}
@@ -184,30 +185,33 @@ export default function NewsDetails() {
                   <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-[#F68048]" />
                 </motion.div>
               ) : (
-                <div className="w-full h-[300px] sm:h-[400px] lg:h-[480px] rounded-2xl bg-gray-200 flex items-center justify-center">
+                <div className="w-full h-[350px] lg:h-full lg:min-h-[550px] rounded-2xl bg-gray-200 flex items-center justify-center">
                   <Newspaper size={55} className="text-[#F68048]" />
                 </div>
               )}
             </div>
 
-            <div className="lg:col-span-3 flex flex-col justify-center space-y-7">
+            {/* Content - 50% */}
+            <div className="w-full min-w-0 flex flex-col justify-center py-5 sm:py-8 lg:py-10 px-2 sm:px-4 lg:px-6 space-y-7">
 
               <div className="flex items-center gap-3">
                 <span className="w-10 h-1 bg-[#F68048] rounded-full" />
+
                 <span className="text-[#F68048] font-bold text-sm">
                   أخبار مجموعة الظاهري
                 </span>
               </div>
 
               <h1
-                className={`${textMain} text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-extrabold leading-relaxed`}
+                className={`${textMain} text-2xl sm:text-3xl lg:text-3xl xl:text-4xl font-extrabold leading-relaxed`}
               >
                 {news.title}
               </h1>
 
               {formattedDate && (
                 <div className={`flex items-center gap-3 ${muted}`}>
-                  <CalendarDays size={20} className="text-[#F68048]" />
+                  <CalendarDays size={20} className="text-[#F68048] shrink-0" />
+
                   <span className="text-sm sm:text-base">
                     {formattedDate}
                   </span>
@@ -222,9 +226,9 @@ export default function NewsDetails() {
                 {news.description}
               </p>
 
-              <div className="flex items-center gap-3 pt-2">
-                <div className="w-10 h-10 rounded-xl bg-[#F68048]/10 flex items-center justify-center">
-                  <Newspaper size={20} className="text-[#F68048]" />
+              <div className="flex items-center gap-3 pt-3">
+                <div className="w-11 h-11 rounded-xl bg-[#F68048]/10 flex items-center justify-center shrink-0">
+                  <Newspaper size={21} className="text-[#F68048]" />
                 </div>
 
                 <span className={`${textSecondary} text-sm font-semibold`}>
@@ -236,6 +240,7 @@ export default function NewsDetails() {
           </div>
         </motion.section>
 
+        {/* News Gallery */}
         {news.images?.length > 1 && (
           <section className="space-y-8">
 
@@ -298,7 +303,6 @@ export default function NewsDetails() {
             العودة إلى الأخبار
           </button>
         </div>
-
       </div>
     </main>
   );
