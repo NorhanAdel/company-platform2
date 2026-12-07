@@ -57,7 +57,8 @@ export default function ReportPage() {
               ...report,
               images: Array.isArray(report.images)
                 ? report.images.filter(
-                    (image) => typeof image === "string" && image.trim()
+                    (image) =>
+                      typeof image === "string" && image.trim()
                   )
                 : [],
             }))
@@ -89,9 +90,9 @@ export default function ReportPage() {
 
   const bgMain = isDark ? "bg-gray-900" : "bg-gray-50";
 
-  const sideReports = reports.filter(
-    (report) => report._id !== mainReport?._id
-  ).slice(0, 3);
+  const sideReports = reports
+    .filter((report) => report._id !== mainReport?._id)
+    .slice(0, 3);
 
   const handleSelectNews = (item: any) => {
     const selected = reports.find(
@@ -151,6 +152,7 @@ export default function ReportPage() {
               news={sideReports.map((item) => ({
                 ...item,
                 id: item._id,
+                date: item.date || item.createdAt || "",
                 image: item.images[0] || "",
               }))}
               onSelectNews={handleSelectNews}
