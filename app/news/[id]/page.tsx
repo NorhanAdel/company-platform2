@@ -10,6 +10,7 @@ import {
   CalendarDays,
   Image as ImageIcon,
   Newspaper,
+  ArrowUpLeft,
 } from "lucide-react";
 
 import Hero from "@/app/_components/Hero";
@@ -40,38 +41,71 @@ export default function NewsDetails() {
   const isDark = theme === "dark";
 
   const [news, setNews] = useState<NewsItem | null>(null);
+  const [allNews, setAllNews] = useState<NewsItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
     let active = true;
 
-    const fetchNews = async () => {
+    const fetchData = async () => {
       try {
         setLoading(true);
         setError("");
 
-        const response = await fetch(
-          `/api/news/${id}?locale=${encodeURIComponent(locale)}`,
-          { cache: "no-store" }
-        );
+        const [newsResponse, allNewsResponse] = await Promise.all([
+          fetch(
+            `/api/news/${id}?locale=${encodeURIComponent(locale)}`,
+            { cache: "no-store" }
+          ),
+          fetch(
+            `/api/news?locale=${encodeURIComponent(locale)}`,
+            { cache: "no-store" }
+          ),
+        ]);
 
-        const result = await response.json();
+        const newsResult = await newsResponse.json();
 
-        if (!response.ok || !result.success) {
-          throw new Error(result.message || "Failed to load news");
+        if (!newsResponse.ok || !newsResult.success) {
+          throw new Error(newsResult.message || "Failed to load news");
         }
 
-        const item = result.data;
+        const item = newsResult.data;
 
-        if (!active) return;
-
-        setNews({
+        const formattedNews: NewsItem = {
           ...item,
           title: getLocalizedText(item.title, locale),
           description: getLocalizedText(item.description, locale),
           images: Array.isArray(item.images) ? item.images : [],
-        });
+        };
+
+        let formattedAllNews: NewsItem[] = [];
+
+        if (allNewsResponse.ok) {
+          const allNewsResult = await allNewsResponse.json();
+
+          const items = Array.isArray(allNewsResult.data)
+            ? allNewsResult.data
+            : Array.isArray(allNewsResult.news)
+              ? allNewsResult.news
+              : [];
+
+          formattedAllNews = items.map((item: any) => ({
+            ...item,
+            title: getLocalizedText(item.title, locale),
+            description: getLocalizedText(item.description, locale),
+            images: Array.isArray(item.images) ? item.images : [],
+          }));
+        }
+
+        if (!active) return;
+
+        setNews(formattedNews);
+        setAllNews(
+          formattedAllNews.filter(
+            (item) => String(item._id) !== String(id)
+          )
+        );
       } catch (err) {
         console.error("NEWS DETAILS ERROR:", err);
 
@@ -85,7 +119,7 @@ export default function NewsDetails() {
       }
     };
 
-    if (id) fetchNews();
+    if (id) fetchData();
 
     return () => {
       active = false;
@@ -94,11 +128,17 @@ export default function NewsDetails() {
 
   const goBack = () => router.push(`/${locale}/news`);
 
-  const bgMain = isDark ? "bg-gray-900" : "bg-gray-50";
-  const bgSecondary = isDark ? "bg-gray-800" : "bg-white";
-  const textMain = isDark ? "text-white" : "text-gray-900";
-  const textSecondary = isDark ? "text-gray-300" : "text-gray-600";
-  const muted = isDark ? "text-gray-400" : "text-gray-500";
+  const openNews = (newsId: string) => {
+    router.push(`/${locale}/news/${newsId}`);
+  };
+
+  // عكس ألوان الوضعين
+  const bgMain = isDark ? "bg-gray-50" : "bg-gray-900";
+  const bgSecondary = isDark ? "bg-white" : "bg-gray-800";
+  const textMain = isDark ? "text-gray-900" : "text-white";
+  const textSecondary = isDark ? "text-gray-600" : "text-gray-300";
+  const muted = isDark ? "text-gray-500" : "text-gray-400";
+  const borderColor = isDark ? "border-gray-200" : "border-gray-700";
 
   if (loading) {
     return (
@@ -150,14 +190,15 @@ export default function NewsDetails() {
           onClick={goBack}
           className={`flex items-center gap-2 font-semibold transition-colors ${
             isDark
-              ? "text-gray-300 hover:text-[#F68048]"
-              : "text-gray-700 hover:text-[#F68048]"
+              ? "text-gray-700 hover:text-[#F68048]"
+              : "text-gray-300 hover:text-[#F68048]"
           }`}
         >
           <ArrowRight size={20} />
           الرجوع للأخبار
         </button>
 
+        {/* News Details */}
         <motion.section
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -218,7 +259,7 @@ export default function NewsDetails() {
                 </div>
               )}
 
-              <div className="w-full h-px bg-gray-400/20" />
+              <div className={`w-full h-px ${isDark ? "bg-gray-200" : "bg-gray-600"}`} />
 
               <p
                 className={`${textSecondary} text-base sm:text-lg leading-[2.2] text-right whitespace-pre-line`}
@@ -235,7 +276,6 @@ export default function NewsDetails() {
                   مجموعة الظاهري
                 </span>
               </div>
-
             </div>
           </div>
         </motion.section>
@@ -243,7 +283,6 @@ export default function NewsDetails() {
         {/* News Gallery */}
         {news.images?.length > 1 && (
           <section className="space-y-8">
-
             <div className="flex items-center justify-between flex-wrap gap-4">
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded-xl bg-[#F68048]/10 flex items-center justify-center">
@@ -290,6 +329,108 @@ export default function NewsDetails() {
                   </div>
                 </motion.div>
               ))}
+            </div>
+          </section>
+        )}
+
+        {/* All News */}
+        {allNews.length > 0 && (
+          <section className="space-y-8 pt-8">
+            <div className="flex items-center justify-between flex-wrap gap-4">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-xl bg-[#F68048]/10 flex items-center justify-center">
+                  <Newspaper size={25} className="text-[#F68048]" />
+                </div>
+
+                <div>
+                  <h2 className={`${textMain} text-2xl sm:text-3xl font-extrabold`}>
+                    كل الأخبار
+                  </h2>
+
+                  <p className={`${muted} text-sm mt-1`}>
+                    تابع آخر أخبار مجموعة الظاهري
+                  </p>
+                </div>
+              </div>
+
+              <button
+                onClick={goBack}
+                className="flex items-center gap-2 text-[#F68048] font-bold hover:gap-3 transition-all"
+              >
+                عرض جميع الأخبار
+                <ArrowUpLeft size={19} />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {allNews.map((item, index) => {
+                const itemDate = item.createdAt || item.date;
+
+                const itemFormattedDate = itemDate
+                  ? new Date(itemDate).toLocaleDateString(locale, {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                    })
+                  : "";
+
+                return (
+                  <motion.article
+                    key={item._id}
+                    initial={{ opacity: 0, y: 25 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: index * 0.08 }}
+                    whileHover={{ y: -7 }}
+                    onClick={() => openNews(item._id)}
+                    className={`${bgSecondary} rounded-2xl overflow-hidden shadow-lg cursor-pointer group border ${borderColor} transition-all duration-300`}
+                  >
+                    <div className="relative h-56 overflow-hidden">
+                      {item.images?.[0] ? (
+                        <img
+                          src={item.images[0]}
+                          alt={item.title}
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-gray-200 flex items-center justify-center">
+                          <Newspaper size={45} className="text-[#F68048]" />
+                        </div>
+                      )}
+
+                      <div className="absolute bottom-0 left-0 right-0 h-1 bg-[#F68048]" />
+                    </div>
+
+                    <div className="p-5 space-y-4">
+                      {itemFormattedDate && (
+                        <div className={`flex items-center gap-2 ${muted} text-sm`}>
+                          <CalendarDays size={16} className="text-[#F68048]" />
+                          {itemFormattedDate}
+                        </div>
+                      )}
+
+                      <h3 className={`${textMain} text-lg font-extrabold leading-relaxed line-clamp-2`}>
+                        {item.title}
+                      </h3>
+
+                      <p className={`${textSecondary} text-sm leading-7 line-clamp-3`}>
+                        {item.description}
+                      </p>
+
+                      <div className="flex items-center justify-between pt-2">
+                        <span className="text-[#F68048] font-bold text-sm">
+                          اقرأ المزيد
+                        </span>
+
+                        <ArrowUpLeft
+                          size={20}
+                          className="text-[#F68048] transition-transform group-hover:-translate-x-1 group-hover:-translate-y-1"
+                        />
+                      </div>
+                    </div>
+                  </motion.article>
+                );
+              })}
             </div>
           </section>
         )}
